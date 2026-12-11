@@ -119,7 +119,7 @@ Unrelated global skills and tools are switched off for this project.
 
 ### 2. Checks
 
-- [ ] Move to the monorepo layout (pnpm workspaces and Turborepo)
+- [x] Move to the monorepo layout (pnpm workspaces and Turborepo)
 - [ ] Add every check above behind `pnpm check`
 
 **Done when:** deliberately bad code fails each check.
