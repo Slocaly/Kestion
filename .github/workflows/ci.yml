@@ -43,7 +43,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: node .github/scripts/pr-size.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - run: node .github/scripts/pr-size.ts
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
