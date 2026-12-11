@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "test": "turbo run test",
     "lint": "oxlint",
     "format": "oxfmt",
-    "check": "node .github/scripts/no-comments.mjs && oxfmt --check && oxlint && turbo run typecheck build"
+    "check": "node .github/scripts/no-comments.mjs && oxfmt --check && oxlint && turbo run typecheck test build"
   },
   "devDependencies": {
     "oxc-parser": "^0.162.0",
