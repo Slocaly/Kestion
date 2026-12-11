@@ -5,7 +5,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      environment: 'jsdom',
+      environment: 'happy-dom',
       setupFiles: ['./src/test-setup.ts'],
       allowOnly: false,
       expect: { requireAssertions: true },
