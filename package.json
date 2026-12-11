@@ -7,9 +7,10 @@
     "build": "turbo run build",
     "lint": "oxlint",
     "format": "oxfmt",
-    "check": "oxfmt --check && oxlint && turbo run typecheck build"
+    "check": "node .github/scripts/no-comments.mjs && oxfmt --check && oxlint && turbo run typecheck build"
   },
   "devDependencies": {
+    "oxc-parser": "^0.162.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.94.0",
     "turbo": "^2.11.14"

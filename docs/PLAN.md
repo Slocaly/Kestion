@@ -86,6 +86,7 @@ One command, `pnpm check`, run locally and in CI. Turborepo runs it across packa
 | Strictest types | TypeScript, with `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` and the other strict flags |
 | Type-aware lint | oxlint with `oxlint-tsgolint` |
 | No escape hatches | Lint rules against `any`, `@ts-ignore`, disable comments, skipped tests |
+| No comments | Script, which also rules out `@ts-ignore` and lint-disable comments |
 | Import boundaries | `web` can never import from `api` |
 | Format | oxfmt |
 | Tests | Vitest, later Playwright |
