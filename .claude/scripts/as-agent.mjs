@@ -7,6 +7,7 @@ import { join } from 'node:path'
 const APP_ID = '6169520'
 const REPO = 'Slocaly/Kestion'
 const KEY_PATH = join(homedir(), '.config/kestion-agent/private-key.pem')
+const OWNER_CO_AUTHOR = 'Co-authored-by: Audart Lucas <48870153+Slocaly@users.noreply.github.com>'
 
 function appJwt() {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
@@ -54,7 +55,10 @@ const email = `${id}+${name}@users.noreply.github.com`
 const clearPersonalCredentialHelpers = ''
 const appTokenCredentialHelper = '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
 
-const result = spawnSync(command, args, {
+const isGitCommit = command === 'git' && args[0] === 'commit'
+const commandArgs = isGitCommit ? ['commit', '--trailer', OWNER_CO_AUTHOR, ...args.slice(1)] : args
+
+const result = spawnSync(command, commandArgs, {
   stdio: 'inherit',
   env: {
     ...process.env,
