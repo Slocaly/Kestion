@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
       knip:
         specifier: ^6.55.0
         version: 6.55.0
@@ -203,6 +206,9 @@ importers:
       turbo:
         specifier: ^2.11.14
         version: 2.11.14
+      typescript:
+        specifier: ~7.0.2
+        version: 7.0.2
 
   apps/web:
     dependencies:

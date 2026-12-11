@@ -29,7 +29,7 @@
   "env": {
     "browser": true
   },
-  "ignorePatterns": [".claude/scripts", ".github/scripts"],
+  "ignorePatterns": [".claude/scripts/*.mjs", ".github/scripts/*.mjs"],
   "rules": {
     "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "eslint/no-ternary": "off",
@@ -51,6 +51,17 @@
     "vitest/require-top-level-describe": "off"
   },
   "overrides": [
+    {
+      "files": [".claude/scripts/**", ".github/scripts/**"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "eslint/no-console": "off",
+        "import/no-nodejs-modules": "off",
+        "node/no-sync": "off"
+      }
+    },
     {
       "files": ["**/*.config.ts"],
       "rules": {
