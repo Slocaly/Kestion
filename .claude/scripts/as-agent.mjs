@@ -9,11 +9,12 @@ const REPO = 'Slocaly/Kestion'
 const KEY_PATH = join(homedir(), '.config/kestion-agent/private-key.pem')
 const OWNER_CO_AUTHOR = 'Co-authored-by: Audart Lucas <48870153+Slocaly@users.noreply.github.com>'
 
+const encodeJwtPart = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
+
 function appJwt() {
-  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const now = Math.floor(Date.now() / 1000)
-  const header = encode({ alg: 'RS256', typ: 'JWT' })
-  const payload = encode({ iat: now - 60, exp: now + 540, iss: APP_ID })
+  const header = encodeJwtPart({ alg: 'RS256', typ: 'JWT' })
+  const payload = encodeJwtPart({ iat: now - 60, exp: now + 540, iss: APP_ID })
   const signature = createSign('RSA-SHA256')
     .update(`${header}.${payload}`)
     .sign(readFileSync(KEY_PATH), 'base64url')

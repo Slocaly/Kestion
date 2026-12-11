@@ -6,15 +6,16 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
-    "lint": "oxlint",
+    "lint": "oxlint && oxlint --deny-warnings -c .oxlintrc.scripts.json .github/scripts .claude/scripts",
     "format": "oxfmt",
-    "check": "node .github/scripts/no-comments.mjs && oxfmt --check && oxlint && knip && turbo run typecheck test build"
+    "check": "node .github/scripts/no-comments.mjs && oxfmt --check && pnpm lint && knip && turbo run typecheck test build"
   },
   "devDependencies": {
     "knip": "^6.55.0",
     "oxc-parser": "^0.162.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.94.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "turbo": "^2.11.14"
   },
   "packageManager": "pnpm@12.23.0"

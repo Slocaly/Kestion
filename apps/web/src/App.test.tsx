@@ -1,9 +1,13 @@
+import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { expect, it } from 'vitest'
-import App from './App.tsx'
+import { App } from './App.tsx'
 
-it('shows the app name', () => {
-  render(<App />)
+describe('app', () => {
+  it('shows the app name', () => {
+    expect.hasAssertions()
 
-  expect(screen.getByRole('heading', { name: 'Kestion' })).toBeDefined()
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'Kestion' })).toBeDefined()
+  })
 })
