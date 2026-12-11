@@ -7,7 +7,13 @@ const LOCKFILE = /(^|\/)pnpm-lock\.yaml$/
 const GENERATED_FILE = /\.gen\.[cm]?[jt]sx?$/
 const UNCOUNTED_FILES = [LOCKFILE, GENERATED_FILE]
 
-const { BASE_SHA = 'origin/main', HEAD_SHA = 'HEAD', PR_NUMBER, GH_TOKEN, GITHUB_REPOSITORY } = process.env
+const {
+  BASE_SHA = 'origin/main',
+  HEAD_SHA = 'HEAD',
+  PR_NUMBER,
+  GH_TOKEN,
+  GITHUB_REPOSITORY,
+} = process.env
 
 const toLineCountOrZeroForBinary = (numstatValue) => Number(numstatValue) || 0
 
@@ -20,7 +26,10 @@ function changedFiles() {
     const [added, removed, path] = fields[i].split('\t')
     const isRename = path === ''
     const name = isRename ? fields[(i += 2)] : path
-    files.push({ name, lines: toLineCountOrZeroForBinary(added) + toLineCountOrZeroForBinary(removed) })
+    files.push({
+      name,
+      lines: toLineCountOrZeroForBinary(added) + toLineCountOrZeroForBinary(removed),
+    })
   }
   return files
 }
@@ -44,7 +53,9 @@ async function isExceptionLabelLastSetByOwner() {
   return lastLabelEvent?.event === 'labeled' && lastLabelEvent.actor.login === OWNER
 }
 
-const files = changedFiles().filter(({ name }) => !UNCOUNTED_FILES.some((pattern) => pattern.test(name)))
+const files = changedFiles().filter(
+  ({ name }) => !UNCOUNTED_FILES.some((pattern) => pattern.test(name)),
+)
 const total = files.reduce((sum, { lines }) => sum + lines, 0)
 console.log(`${total} changed lines (limit: ${MAX_LINES})`)
 

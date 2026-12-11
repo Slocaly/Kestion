@@ -53,7 +53,8 @@ const { id } = await github(`/users/${encodeURIComponent(name)}`, token)
 const email = `${id}+${name}@users.noreply.github.com`
 
 const clearPersonalCredentialHelpers = ''
-const appTokenCredentialHelper = '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+const appTokenCredentialHelper =
+  '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
 
 const isGitCommit = command === 'git' && args[0] === 'commit'
 const commandArgs = isGitCommit ? ['commit', '--trailer', OWNER_CO_AUTHOR, ...args.slice(1)] : args
