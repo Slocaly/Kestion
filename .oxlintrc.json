@@ -29,7 +29,6 @@
   "env": {
     "browser": true
   },
-  "ignorePatterns": [".claude/scripts/*.mjs"],
   "rules": {
     "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "eslint/no-ternary": "off",

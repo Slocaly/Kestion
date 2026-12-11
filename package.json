@@ -6,7 +6,7 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
-    "lint": "oxlint && oxlint --deny-warnings -c .oxlintrc.scripts.json .claude/scripts/*.mjs",
+    "lint": "oxlint",
     "format": "oxfmt",
     "check": "node .github/scripts/no-comments.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
   },
