@@ -91,8 +91,8 @@ One command, `pnpm check`, run locally and in CI. Turborepo runs it across packa
 | Format | oxfmt |
 | Tests | Vitest, later Playwright |
 | Dead code and unused dependencies | Knip |
-| Supply chain | pnpm minimum release age and install-script restrictions |
-| Secrets | gitleaks (the repo is public) |
+| Supply chain | pnpm minimum release age, trust and install-script restrictions; Dependabot for updates |
+| Secrets | GitHub push protection, and gitleaks in CI (the repo is public) |
 
 Hooks run lint after each edit and stop the agent from finishing while `pnpm check` fails.
 
