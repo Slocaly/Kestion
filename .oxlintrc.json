@@ -29,10 +29,11 @@
   "env": {
     "browser": true
   },
-  "ignorePatterns": [".claude/scripts/*.mjs", ".github/scripts/*.mjs"],
+  "ignorePatterns": [".claude/scripts/*.mjs"],
   "rules": {
     "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "eslint/no-ternary": "off",
+    "eslint/no-undefined": "off",
     "eslint/one-var": "off",
     "import/no-named-export": "off",
     "import/prefer-default-export": "off",
@@ -59,7 +60,9 @@
       "rules": {
         "eslint/no-console": "off",
         "import/no-nodejs-modules": "off",
-        "node/no-sync": "off"
+        "node/no-process-env": "off",
+        "node/no-sync": "off",
+        "node/no-top-level-await": "off"
       }
     },
     {
