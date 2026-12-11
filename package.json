@@ -2,15 +2,17 @@
   "name": "kestion",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "oxlint",
-    "check": "oxlint && turbo run typecheck build"
+    "format": "oxfmt",
+    "check": "oxfmt --check && oxlint && turbo run typecheck build"
   },
   "devDependencies": {
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.94.0",
     "turbo": "^2.11.14"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }

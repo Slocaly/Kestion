@@ -73,7 +73,7 @@ GitHub Actions could later run this loop with your laptop closed. Not now, becau
 This is opt-in: you turn it on when you feel the harness is good enough. The agent never turns it on. From then on, your approval is only required for these, listed in `CODEOWNERS`:
 
 - Dependencies: `package.json` (all of them), `pnpm-lock.yaml`, `pnpm-workspace.yaml`
-- Check configs: `tsconfig*.json`, `.oxlintrc.json`, `vite.config.ts`, `turbo.json`
+- Check configs: `tsconfig*.json`, `.oxlintrc.json`, `.oxfmtrc.json`, `vite.config.ts`, `turbo.json`
 - The harness: `.github/`, `.claude/`, `CLAUDE.md`
 - Sensitive code: authentication, database migrations
 
