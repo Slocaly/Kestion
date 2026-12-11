@@ -1,0 +1,3 @@
+# Every change needs the owner's approval.
+# If the owner turns on auto-merge, `*` is replaced by the protected files listed in docs/PLAN.md.
+* @Slocaly
